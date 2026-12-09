@@ -367,7 +367,6 @@ h3.h{font:10px 'Press Start 2P',monospace;margin:16px 0 8px;color:var(--cy)}
 .gs-art strong{color:#fff}
 .gs-lead{font-size:17px!important;color:#fff!important;line-height:1.6!important}
 .gs-meta{font:8px/1.9 'Press Start 2P',monospace;color:#8b91a8;letter-spacing:.06em;margin:0 0 18px!important}
-.gs-ph{background:#ffc2471f;color:#ffc247;border:1px dashed #ffc247;padding:1px 6px;font-weight:700;font-size:.92em;white-space:normal;overflow-wrap:anywhere}
 .gs-note,.gs-draft{border:2px solid #ffc247;background:#ffc24710;padding:12px 14px;margin:0 0 18px;font-size:14px;line-height:1.6;color:#ffeab8}
 .gs-note b,.gs-draft b{font:8px/1.9 'Press Start 2P',monospace;color:#ffc247;letter-spacing:.08em;display:block;margin-bottom:4px;font-weight:400}
 .gs-note.ok{border-color:var(--c1);background:#3fd68a10;color:#d6ffe9}.gs-note.ok b{color:var(--c1)}
@@ -626,13 +625,11 @@ const go=()=>{const b=M==='daily'?BANK[QS[S.ans.length]]:FQ;if(SCENES[b.g])Scene
 // SITE PAGES — info, legal & support. Hash-routed (#/terms, #/privacy, #/refund, #/billing, #/faq, #/about, #/contact, #/unlimited,
 // #/games). Rendered into #gsite, a layer ABOVE the game; the game itself is never modified or re-rendered by these pages.
 //
-// >>> FILL IN THE VALUES BELOW BEFORE LAUNCH. Anything left empty is shown on the pages as a highlighted [PLACEHOLDER: …].
-// >>> Set reviewed:true only after a qualified lawyer has reviewed the legal pages (it removes the "draft" banner).
+// Site details used by the legal pages.
 // ======================================================================
 const SITE={
  email:'primestidestudio@gmail.com',        // public support/contact email, e.g. 'support@yourdomain.com'
  entity:'Prime Tide Studio (operated by Mark Gagliardi)',       // legal name of the business/operator
- address:'',      // postal address (if you want to publish one)
  effective:'December 8, 2026',    // effective date of the policies, e.g. 'January 1, 2027'
  updated:'December 8, 2026',      // "last updated" date
  minAge:'13',       // minimum age to use Gameillion / make purchases (number)
@@ -643,9 +640,8 @@ const SITE={
  governing:'the laws of the State of New York, USA, without regard to its conflict-of-law rules',    // governing law & venue, e.g. 'the laws of the State of … and courts of …'
  reviewed:true
 };
-const gph=l=>`<span class="gs-ph">[PLACEHOLDER: ${l}]</span>`,
- gsv=(k,l,sfx)=>SITE[k]?esc(String(SITE[k]))+(sfx||''):gph(l),
- mailL=()=>SITE.email?`<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`:gph('support email address'),
+const gsv=(k,l,sfx)=>SITE[k]?esc(String(SITE[k]))+(sfx||''):'',
+ mailL=()=>`<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`,
  FEATS=['Access to every available game world.','Unlimited rounds and replays.','Play as many questions as you want.','Access to all available game experiences.'],
  featList=()=>`<ul>${FEATS.map(f=>`<li>${f}</li>`).join('')}</ul>`,
  priceUSD=()=>`${esc(PAYWALL.price)} USD`,
